@@ -1,1 +1,41 @@
-<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Event Calendar</title><link rel="stylesheet" href="/style.css"></head><body><header><h1>Event Calendar</h1><nav><a href="/">Events</a><a href="/attendees">Attendees</a><a href="/calendar">Calendar</a></nav></header><main><section class="panel"><h2>Scheduled Events</h2><p>Upcoming and planned event dates are listed below.</p><div class="calendar-list"><article th:each="e : ${events}"><strong th:text="${e.eventDate}"></strong><span th:text="${e.name}"></span><small th:text="${e.eventTime + ' · ' + e.location}"></small></article></div><p th:if="${#lists.isEmpty(events)}">No events scheduled.</p></section></main></body></html>
+Writing
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Event Calendar</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Event Calendar</h1>
+    <nav>
+        <a href="/">Events</a>
+        <a href="/attendees">Attendees</a>
+        <a href="/calendar">Calendar</a>
+    </nav>
+</header>
+
+<main>
+    <section class="panel">
+        <h2>Scheduled Events</h2>
+        <p>Upcoming and planned event dates are listed below.</p>
+
+        <div class="calendar-list">
+            <article th:each="e : ${events}">
+                <strong th:text="${e.eventDate}"></strong>
+                <span th:text="${e.name}"></span>
+                <small th:text="${e.eventTime + ' · ' + e.location}"></small>
+            </article>
+        </div>
+
+        <p th:if="${#lists.isEmpty(events)}">
+            No events scheduled.
+        </p>
+    </section>
+</main>
+
+</body>
+</html>
