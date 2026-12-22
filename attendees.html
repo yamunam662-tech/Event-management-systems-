@@ -1,1 +1,56 @@
-<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Attendees</title><link rel="stylesheet" href="/style.css"></head><body><header><h1>Attendee Management</h1><nav><a href="/">Events</a><a href="/attendees">Attendees</a><a href="/calendar">Calendar</a></nav></header><main><section class="panel"><h2>Ticket Bookings</h2><div class="table-wrap"><table><thead><tr><th>Attendee</th><th>Email</th><th>Event</th><th>Tickets</th><th>Booked at</th></tr></thead><tbody><tr th:each="b : ${bookings}"><td th:text="${b.attendeeName}"></td><td th:text="${b.attendeeEmail}"></td><td th:text="${b.event.name}"></td><td th:text="${b.ticketCount}"></td><td th:text="${b.bookedAt}"></td></tr></tbody></table></div><p th:if="${#lists.isEmpty(bookings)}">No bookings yet.</p></section></main></body></html>
+Writing
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Attendees</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Attendee Management</h1>
+    <nav>
+        <a href="/">Events</a>
+        <a href="/attendees">Attendees</a>
+        <a href="/calendar">Calendar</a>
+    </nav>
+</header>
+
+<main>
+    <section class="panel">
+        <h2>Ticket Bookings</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Attendee</th>
+                        <th>Email</th>
+                        <th>Event</th>
+                        <th>Tickets</th>
+                        <th>Booked at</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="b : ${bookings}">
+                        <td th:text="${b.attendeeName}"></td>
+                        <td th:text="${b.attendeeEmail}"></td>
+                        <td th:text="${b.event.name}"></td>
+                        <td th:text="${b.ticketCount}"></td>
+                        <td th:text="${b.bookedAt}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p th:if="${#lists.isEmpty(bookings)}">
+            No bookings yet.
+        </p>
+    </section>
+</main>
+
+</body>
+</html>
