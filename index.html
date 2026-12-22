@@ -1,36 +1,126 @@
+Writing
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-  <head><meta charset="UTF-8">
+<head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Event Management System</title>
     <link rel="stylesheet" href="/style.css">
- <!DOCTYPE html>
-<html>
-<head>
-    <title>Event Management System</title>
 </head>
+
 <body>
-    <h1>Welcome to Event Management System</h1>
-    <h2>Create Your Event</h2>
 
-    <form>
-        <label>Event Name:</label>
-        <input type="text" placeholder="Enter event name">
+<header>
+    <h1>Event Management System</h1>
+    <nav>
+        <a href="/">Events</a>
+        <a href="/attendees">Attendees</a>
+        <a href="/calendar">Calendar</a>
+    </nav>
+</header>
 
-        <br><br>
+<main>
 
-        <label>Event Date:</label>
-        <input type="date">
+    <p class="notice" th:if="${message}" th:text="${message}"></p>
 
-        <br><br>
+    <section class="panel">
+        <h2>Create an Event</h2>
 
-        <label>Location:</label>
-        <input type="text" placeholder="Enter location">
+        <form action="/events" method="post">
 
-        <br><br>
+            <div class="grid">
 
-        <button type="submit">Create Event</button>
-    </form>
+                <label>Event Name
+                    <input name="name" required>
+                </label>
+
+                <label>Location
+                    <input name="location" required>
+                </label>
+
+                <label>Date
+                    <input type="date" name="eventDate" required>
+                </label>
+
+                <label>Time
+                    <input type="time" name="eventTime" required>
+                </label>
+
+                <label>Ticket Price
+                    <input type="number" name="ticketPrice"
+                           min="0" value="0" required>
+                </label>
+
+                <label>Total Tickets
+                    <input type="number" name="totalTickets"
+                           min="1" value="50" required>
+                </label>
+
+            </div>
+
+            <label>Description
+                <textarea name="description" rows="3" required></textarea>
+            </label>
+
+            <button type="submit">Create Event</button>
+
+        </form>
+    </section>
+
+    <h2>Available Events</h2>
+
+    <div class="cards">
+
+        <article class="card" th:each="e : ${events}">
+
+            <h3 th:text="${e.name}"></h3>
+
+            <p th:text="${e.description}"></p>
+
+            <p>Location:
+                <span th:text="${e.location}"></span>
+            </p>
+
+            <p>Date:
+                <span th:text="${e.eventDate}"></span>
+            </p>
+
+            <p>Time:
+                <span th:text="${e.eventTime}"></span>
+            </p>
+
+            <p>Ticket Price:
+                ₹<span th:text="${e.ticketPrice}"></span>
+            </p>
+
+            <a class="button"
+               th:href="@{/book/{id}(id=${e.id})}">
+                Book Tickets
+            </a>
+
+            <form class="inline"
+                  th:action="@{/events/{id}/delete(id=${e.id})}"
+                  method="post">
+
+                <button class="danger" type="submit">
+                    Delete
+                </button>
+
+            </form>
+
+        </article>
+
+    </div>
+
+    <p th:if="${#lists.isEmpty(events)}">
+        No events yet. Create your first event above.
+    </p>
+
+</main>
+
+<footer>
+    Event Management System - Student Project
+</footer>
+
 </body>
-</html> </head
-    <body><header><h1>Event Management System</h1><nav><a href="/">Events</a><a href="/attendees">Attendees</a><a href="/calendar">Calendar</a></nav></header><main><p class="notice" th:if="${message}" th:text="${message}"></p><section class="panel"><h2>Create an Event</h2><form action="/events" method="post"><div class="grid"><label>Event name<input name="name" required></label><label>Location<input name="location" required></label><label>Date<input type="date" name="eventDate" required></label><label>Time<input type="time" name="eventTime" required></label><label>Ticket price (₹)<input type="number" name="ticketPrice" min="0" value="0" required></label><label>Total tickets<input type="number" name="totalTickets" min="1" value="50" required></label></div><label>Description<textarea name="description" rows="3" required></textarea></label><button type="submit">Create Event</button></form></section><h2>Available Events</h2><div class="cards"><article class="card" th:each="e : ${events}"><h3 th:text="${e.name}"></h3><p th:text="${e.description}"></p><p>📍 <span th:text="${e.location}"></span></p><p>📅 <span th:text="${e.eventDate}"></span> · <span th:text="${e.eventTime}"></span></p><p>Ticket: ₹<span th:text="${e.ticketPrice}"></span> · Capacity: <span th:text="${e.totalTickets}"></span></p><a class="button" th:href="@{/book/{id}(id=${e.id})}">Book Tickets</a> <form class="inline" th:action="@{/events/{id}/delete(id=${e.id})}" method="post"><button class="danger" type="submit">Delete</button></form></article></div><p th:if="${#lists.isEmpty(events)}">No events yet. Create your first event above.</p></main><footer>Event Management System · Student Project</footer></body></html>
+</html>
